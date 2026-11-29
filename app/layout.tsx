@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DisclaimerBar } from "@/components/disclaimer";
+import { OptionalWebFonts } from "@/components/optional-web-fonts";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/lib/site";
@@ -22,15 +23,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="zh-CN">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap"
-        />
-      </head>
       <body>
+        <OptionalWebFonts />
         <a className="skip" href="#main">
           跳到正文
         </a>
